@@ -81,6 +81,14 @@ Test 11: JMP skips an instruction                  PASS
 
 The original project was simulated on EDA Playground with Icarus Verilog and EPWave. That testbench was not kept, so this one was written afterwards to re-verify the same RTL.
 
+## Report and waveforms
+
+The full project report is in [docs/REPORT.md](docs/REPORT.md). It covers the architecture, instruction encoding, FSM and control signals, test results, waveform analysis and limitations.
+
+![Program 1 waveform: LDA 6, ADD 7, STA 5, HALT](docs/waveform_1_lda_add_sta.svg)
+
+Two more waveforms show [MOV and SWAP](docs/waveform_2_mov_swap.svg) and [an unconditional jump](docs/waveform_3_jmp.svg).
+
 ## Run it
 
 With [Icarus Verilog](https://steveicarus.github.io/iverilog/):
@@ -90,7 +98,14 @@ iverilog -g2012 -o cpu rtl/design.sv tb/tb_microprocessor.sv
 vvp cpu
 ```
 
-The run also writes `cpu.vcd`, which you can open in GTKWave. On EDA Playground, paste `rtl/design.sv` into the design pane and `tb/tb_microprocessor.sv` into the testbench pane, then pick Icarus Verilog.
+To capture a waveform for one of the demo programs (`PROG1`, `PROG2` or `PROG3`):
+
+```
+iverilog -g2012 -DPROG1 -o wave rtl/design.sv tb/tb_waveforms.sv
+vvp wave
+```
+
+The test run also writes `cpu.vcd`, which you can open in GTKWave. On EDA Playground, paste `rtl/design.sv` into the design pane and `tb/tb_microprocessor.sv` into the testbench pane, then pick Icarus Verilog.
 
 ## Known limitations
 
@@ -106,3 +121,6 @@ A natural next step is a wider instruction word (or a second operand byte) to re
 |---|---|
 | `rtl/design.sv` | ALU, memory and top-level microprocessor modules |
 | `tb/tb_microprocessor.sv` | Self-checking testbench |
+| `tb/tb_waveforms.sv` | Runs one demo program and saves a VCD waveform |
+| `docs/REPORT.md` | Project report |
+| `docs/*.svg` | Simulation waveforms used in the report |
